@@ -24,11 +24,11 @@ Aplicativo desktop **Windows Forms (.NET 8)** para gestão de supermercado com *
    - Copie [src/MarketFlowApp/appsettings.example.json](src/MarketFlowApp/appsettings.example.json) como **`src/MarketFlowApp/appsettings.local.json`** e troque `TROQUE_ESTA_SENHA` pela senha definida no passo 2 (ajuste `Port` se não for `3306`).
    - No Visual Studio 2022, confirme nas Propriedades (`F4`) de `appsettings.local.json` que **Copiar para Diretório de Saída** está como **`Copiar se for mais novo`** (já declarado no `.csproj` e ignorado pelo `.gitignore` e pela publicação).
    - *Opcional:* a variável de ambiente **`MARKETFLOW_DB`** tem precedência sobre o arquivo JSON.
-4. **Criar o primeiro administrador (tabela `usuario` vazia):**
-   - **Pelo Visual Studio 2022:** abra [MarketFlow.sln](MarketFlow.sln), clique direito em **`MarketFlowApp`** → **Propriedades** → **Depurar → Geral → Abrir interface do usuário de perfis de inicialização** → preencha **Argumentos da linha de comando** com **`--preparar-admin`** → pressione **`F5`**, crie a conta (senha de 12 a 128 caracteres), feche a janela e **apague `--preparar-admin`** antes do uso normal.
-   - **Ou pelo terminal na raiz:** `dotnet run --project src/MarketFlowApp -- --preparar-admin`.
-5. **Usar o sistema (`F5` no Visual Studio 2022):**
-   - Entre como **Administrador** para cadastrar produtos, repor estoque, consultar relatórios e criar uma conta com perfil **Caixa**.
+4. **Criar o primeiro administrador:**
+   - Abra [MarketFlow.sln](MarketFlow.sln) e pressione **F5**. Pelo terminal, use `dotnet run --project src/MarketFlowApp`.
+   - Quando a tabela `usuario` estiver vazia, o aplicativo abre **Primeiro acesso**. Escolha um usuário, digite e confirme uma senha de 6 a 128 caracteres e clique em **Criar administrador**. O menu administrativo abre na mesma sessão.
+5. **Usar o sistema:**
+   - Como **Administrador**, cadastre produtos, reponha estoque, consulte relatórios e crie uma conta com perfil **Caixa**. Nas próximas aberturas, a tela de login solicita o usuário e a senha cadastrados.
    - Clique em **Trocar usuário** e entre com a conta **Caixa** para montar o carrinho e finalizar vendas em Dinheiro ou PIX simulado.
 
 ---

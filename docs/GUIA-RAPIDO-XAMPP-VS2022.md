@@ -16,10 +16,13 @@ Checklist direto para configurar, editar telas no Designer, depurar e publicar o
    - Senhas com `;` ou `"` devem ser escapadas na connection string e no JSON.
 
 ## 2. Primeiro Administrador pelo Visual Studio 2022
-1. Clique com o botão direito em **`MarketFlowApp`** → **Propriedades** → **Depurar → Geral → Abrir interface do usuário de perfis de inicialização**.
-2. Em **Argumentos da linha de comando**, digite **`--preparar-admin`**.
-3. Pressione **`F5`**, informe um usuário (3–50 caracteres sem acentos) e senha (12–128 caracteres), crie a conta e feche a janela.
-4. **Volte aos perfis de inicialização e APAGUE `--preparar-admin`** antes de rodar com `F5` normalmente!
+
+1. Pressione **F5**. Com o MySQL conectado e a tabela `usuario` vazia, a janela muda para **Primeiro acesso**.
+2. Escolha um usuário de 3 a 50 caracteres, usando letras sem acento, números ou ponto. Digite uma senha de 6 a 128 caracteres duas vezes e clique em **Criar administrador**.
+3. O menu administrativo abre automaticamente. Use **Usuários** para cadastrar a conta de caixa. Nas próximas aberturas, entre pela tela de login.
+4. Se o painel mostrar um erro de conexão ou de tabela ausente, corrija o problema e clique em **Testar conexão** para continuar na mesma janela.
+
+Se um perfil de depuração antigo ainda usa `--preparar-admin`, remova o argumento para abrir a sessão administrativa automaticamente.
 
 ## 3. Trabalhando com os 6 Formulários no Designer do VS 2022
 - Selecione qualquer tela em `Views/` e pressione **`Shift+F7`** (Designer), **`F4`** (Propriedades / aba `⚡` Eventos) ou **`F7`** (Código C#).

@@ -252,7 +252,7 @@ Diferente da referência antiga (que desenhava formulários apenas por código e
 
 | Formulário | Perfil | Controles Principais Padronizados no Designer | Conceito Didático Principal |
 | :--- | :--- | :--- | :--- |
-| **`FormLogin`** | Público / Inicial | `txtUsuario`, `txtSenha` (`UseSystemPasswordChar=true`), `btnEntrar`, `lblStatusConexao` | `AcceptButton`, `TabIndex`, `DialogResult.OK`, modo `--preparar-admin` |
+| **`FormLogin`** | Público / Inicial | `txtUsuario`, `txtSenha`, `txtConfirmarSenha`, `btnEntrar`, `lblStatusConexao` | `AcceptButton`, `TabIndex`, `DialogResult.OK` e primeiro acesso automático com a tabela vazia |
 | **`FormMenuAdmin`** | Administrador | `lblBoasVindas`, `btnProdutos`, `btnUsuarios`, `btnRelatorio`, `btnSair` | Navegação modal (`using` + `ShowDialog`), troca limpa de sessão |
 | **`FormProdutos`** | Administrador | `txtBusca`, `btnBuscar`, `dgvProdutos`, `txtCodigo`, `txtNome`, `numPreco`, `btnNovo`, `btnEditar`, `btnSalvar`, `btnInativar`, `numQtdReposicao`, `btnRepor` | CRUD completo, `DataBoundItem`, evento `Shown`, erro `1062` (duplicidade) e reposição transacional |
 | **`FormCaixa`** | Caixa | `pnlEdicao`, `txtCodigoProduto`, `numQuantidade`, `btnAdicionar`, `dgvCarrinho`, `btnRemoverItem`, `btnCancelarVenda`, `cmbFormaPagamento`, `numValorRecebido`, `lblTotal`, `lblTrocoPrevisto`, `lblStatusOperacao`, `btnFinalizarVenda` | PDV real, `Carrinho` na RAM, polimorfismo `IFormaPagamento`, máquina de estados de rede e `FormClosing` |
@@ -284,7 +284,7 @@ flowchart TD
 3. **Módulo 4 (Aulas 12 a 15) — *Reescrita para MySQL/XAMPP Nativo e POO Clássica*:**
    - **Aula 12:** Instalação/inicialização segura do **XAMPP**, uso do **phpMyAdmin**, execução de `000-setup-banco-usuario.sql` e `001-usuarios.sql` (`InnoDB`, `AUTO_INCREMENT`, `utf8mb4_bin`, `CHECK`), mais laboratório prático com `CREATE TEMPORARY TABLE`.
    - **Aula 13:** Instalação do NuGet **`MySqlConnector`**, configuração guiada de **`appsettings.local.json`** (e variável `MARKETFLOW_DB`), construção de `ConfiguracaoBanco.cs` + `BancoDados.cs` (`MySqlDataSource`) e botão de diagnóstico assíncrono com mensagens traduzidas para falhas comuns do XAMPP.
-   - **Aula 14:** Criação de `EntidadeBase`, `PerfilUsuario`, `Usuario` (classe encapsulada) e `SessaoUsuario` (`record` DTO — explicando a diferença entre Entidade e DTO), `UsuarioRepository` com `MySqlCommand` parametrizado, `AutenticacaoService` com `PasswordHasher` e modo `--preparar-admin`.
+   - **Aula 14:** Criação de `EntidadeBase`, `PerfilUsuario`, `Usuario` (classe encapsulada) e `SessaoUsuario` (`record` DTO — explicando a diferença entre Entidade e DTO), `UsuarioRepository` com `MySqlCommand` parametrizado, `AutenticacaoService` com `PasswordHasher` e criação do primeiro administrador na tela de login.
    - **Aula 15:** Construção de `AutorizacaoService`, `FormBase`, `FormMenuAdmin` e `FormCaixa` inicial **pelo Designer do Visual Studio 2022** (com tabela completa de controles e propriedades `F4` + código limpo) e laço de sessão no `Program.cs`.
 4. **Módulo 5 (Aulas 16 a 22) — *CRUD de Produtos, Estoque e PDV em MySQL + Designer*:**
    - **Aula 16:** Script `002-produtos-estoque.sql` no phpMyAdmin; entidade encapsulada `Produto` (herdando de `EntidadeBase` com invariantes no construtor e métodos de negócio); `ProdutoService` e testes de fronteira com `FakeProdutoRepository`.
