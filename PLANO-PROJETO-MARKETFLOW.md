@@ -252,7 +252,7 @@ Diferente da referência antiga (que desenhava formulários apenas por código e
 
 | Formulário | Perfil | Controles Principais Padronizados no Designer | Conceito Didático Principal |
 | :--- | :--- | :--- | :--- |
-| **`FormLogin`** | Público / Inicial | `txtUsuario`, `txtSenha`, `txtConfirmarSenha`, `btnEntrar`, `lblStatusConexao` | `AcceptButton`, `TabIndex`, `DialogResult.OK` e primeiro acesso automático com a tabela vazia |
+| **`FormLogin`** | Público / Inicial | `txtUsuario`, `txtSenha`, `pnlConfirmacao`, `txtConfirmarSenha`, `btnEntrar`, `btnTestarConexao`, `lblStatusConexao` | `AcceptButton`, `TabIndex`, `DialogResult.OK` e primeiro acesso automático com a tabela vazia |
 | **`FormMenuAdmin`** | Administrador | `lblBoasVindas`, `btnProdutos`, `btnUsuarios`, `btnRelatorio`, `btnSair` | Navegação modal (`using` + `ShowDialog`), troca limpa de sessão |
 | **`FormProdutos`** | Administrador | `txtBusca`, `btnBuscar`, `dgvProdutos`, `txtCodigo`, `txtNome`, `numPreco`, `btnNovo`, `btnEditar`, `btnSalvar`, `btnInativar`, `numQtdReposicao`, `btnRepor` | CRUD completo, `DataBoundItem`, evento `Shown`, erro `1062` (duplicidade) e reposição transacional |
 | **`FormCaixa`** | Caixa | `pnlEdicao`, `txtCodigoProduto`, `numQuantidade`, `btnAdicionar`, `dgvCarrinho`, `btnRemoverItem`, `btnCancelarVenda`, `cmbFormaPagamento`, `numValorRecebido`, `lblTotal`, `lblTrocoPrevisto`, `lblStatusOperacao`, `btnFinalizarVenda` | PDV real, `Carrinho` na RAM, polimorfismo `IFormaPagamento`, máquina de estados de rede e `FormClosing` |
